@@ -45,6 +45,14 @@ The following npm scripts help maintain and manage the dataset:
   - Helps maintain organized, manageable data files for each region
   - Creates directories if they don't exist
 
+- `npm run geocode`
+  - Previews active US breweries with an address and missing coordinates; no API key, requests, or writes
+  - Filter with `-- --state "New York"` and optionally cap the batch with `--limit 200`
+  - Apply a batch with `GEOCODIO_API_KEY` set (a root `.env` is loaded automatically) and `-- --state "New York" --apply`
+  - Updates only street-level-or-better Geocodio matches with an accuracy score of at least 0.8; unmatched and lower-quality rows remain blank for manual review
+  - Writes regional CSVs only after the entire batch succeeds, then requires `npm run workflow:maintain`
+  - Uses one Geocodio lookup per selected row and accepts at most 10,000 rows per batch
+
 ### Data Generation
 
 - `npm run generate:json`
@@ -371,42 +379,42 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 ## 📊 Statistics
 
-> Last updated: 2026-12-15
+> Last updated: 2026-12-28
 
 ### Overview
-- Total Breweries: 12,815
-- Data Completeness: 79.0%
+- Total Breweries: 12,869
+- Data Completeness: 81.0%
 
 ### 🏛 Top 10 States by Brewery Count
 | State | Count |
 |-------|-------|
 | California | 919 |
-| Bayern | 597 |
+| Bayern | 598 |
 | Washington | 530 |
 | Colorado | 450 |
-| New York | 420 |
+| New York | 421 |
+| Pennsylvania | 379 |
 | Michigan | 375 |
 | Texas | 353 |
-| Pennsylvania | 347 |
 | Florida | 313 |
 | North Carolina | 311 |
 
 ### 🍺 Brewery Types Distribution
 | Type | Count | Percentage |
 |------|--------|------------|
-| micro | 6,295 | 49.1% |
-| brewpub | 3,947 | 30.8% |
-| closed | 700 | 5.5% |
-| contract | 629 | 4.9% |
-| planning | 624 | 4.9% |
-| regional | 231 | 1.8% |
-| large | 143 | 1.1% |
-| taproom | 82 | 0.6% |
-| proprietor | 67 | 0.5% |
-| bar | 45 | 0.4% |
-| nano | 36 | 0.3% |
-| beergarden | 8 | 0.1% |
-| cidery | 8 | 0.1% |
+| micro | 6,255 | 48.6% |
+| brewpub | 3,915 | 30.4% |
+| closed | 807 | 6.3% |
+| contract | 628 | 4.9% |
+| planning | 613 | 4.8% |
+| regional | 232 | 1.8% |
+| large | 142 | 1.1% |
+| taproom | 104 | 0.8% |
+| proprietor | 65 | 0.5% |
+| bar | 46 | 0.4% |
+| nano | 40 | 0.3% |
+| beergarden | 11 | 0.1% |
+| cidery | 11 | 0.1% |
 
 ### 🌆 Top 10 Cities by Brewery Count
 | City | Count |
@@ -425,9 +433,9 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 ### 🌍 By Country
 | Country | Count | Percentage |
 |---------|------------|------------|
-| United States | 8,417 | 65.7% |
-| Germany | 1,446 | 11.3% |
-| Netherlands | 841 | 6.6% |
+| United States | 8,470 | 65.8% |
+| Germany | 1,447 | 11.2% |
+| Netherlands | 841 | 6.5% |
 | Australia | 514 | 4.0% |
 | Belgium | 478 | 3.7% |
 | Canada | 283 | 2.2% |
@@ -462,8 +470,8 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 | country | 100.0% |
 | address_1 | 94.0% |
 | website_url | 89.0% |
+| longitude | 88.0% |
+| latitude | 88.0% |
 | phone | 87.0% |
-| longitude | 76.0% |
-| latitude | 76.0% |
 | address_2 | 3.0% |
 | address_3 | 0.0% |
